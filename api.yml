@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: Ytter API
+  version: 0.0.1-SNAPSHOT
+
+paths:
+  /post/{id}:
+    get:
+      summary: Get a post by ID
+      operationId: getPost
+      tags:
+        - Post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: A post
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '404':
+          description: Post not found
+
+components:
+  schemas:
+    Post:
+      type: object
+      required:
+        - title
+        - text
+      properties:
+        title:
+          type: string
+          maxLength: 64
+        text:
+          type: string
+          maxLength: 256

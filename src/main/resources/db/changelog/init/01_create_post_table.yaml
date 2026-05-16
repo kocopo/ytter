@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 01_create_post_table
+      author: ytter
+      changes:
+        - createSequence:
+            sequenceName: post_id_seq
+            startValue: 1
+            incrementBy: 1
+
+        - createTable:
+            tableName: post
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                  defaultValueSequenceNext: post_id_seq
+              - column:
+                  name: title
+                  type: VARCHAR(64)
+              - column:
+                  name: text
+                  type: VARCHAR(256)
